@@ -14,7 +14,8 @@ NATIONAL_PARKS_CLASSES = ["hikingboots", "mountainlion", "chokecherry", "lynx", 
     "lantern", "elk", "orchid", "firefly", "treefrog", "quail", "pelican", "joshuatreeleafandflower", "grayfox", "pitcherplant", 
     "sunflower", "bison", "poppy", "monkeyflower", "bat", "sequoialeafandcone", "deerprint", "badger", "rabbitprint", "bumblebee", 
     "skunk", "rattlesnake", "compass", "hornedlizard", "bighornsheep", "kangaroorat", "aspenleafandflower", "tent", "sleepingbag", 
-    "red-tailedhawk", "pawpaw",  "binoculars", "plumerialeafandflower", "birdprint", "forget-me-nots", "owl"]
+    "red-tailedhawk", "pawpaw",  "tortoise", "otter", "sycamoreleafandflower", "binoculars", "plumerialeafandflower", "birdprint", 
+    "forget-me-nots", "owl"]
 
 # Tier 4: 49ers
 FOOTBALL_CLASSES = ["football", "50yardline", "nflshield", "stadium", "whistle", "referee", "penaltyflag", "scoreboard", "goalpost", 
@@ -29,7 +30,7 @@ FOOTBALL_CLASSES = ["football", "50yardline", "nflshield", "stadium", "whistle",
 
 
 # Combine decks and remove dupes
-ALL_CLASSES = sorted(set(BASIC_CLASSES + NATIONALNATIONAL_PARKS_CLASSES_PARKS + FOOTBALL_CLASSES))
+ALL_CLASSES = sorted(set(BASIC_CLASSES + NATIONAL_PARKS_CLASSES + FOOTBALL_CLASSES))
 
 # Mapping evaluation tier to class names
 TIER_CLASSES = {
