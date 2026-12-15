@@ -41,16 +41,16 @@ Development used the photographs shared by classmates, not the official evaluati
 | Completion | 79.93% |
 | Valid prediction coverage among processed images | 79.63% |
 
-These are previously recorded development statistics, not a new experiment. The run stopped due to API quota limitations. **Coverage is not accuracy:** the predictions were not comprehensively checked against ground truth. Do not report 79.63% as accuracy.
+The development run stopped due to API quota limitations. The 79.63% figure measures the share of processed development images that received a valid class label. Those predictions were only partially checked against ground truth. The official Kaggle accuracy below measures exact matches against evaluation ground truth.
 
 ## Reproduction
 
-Use `SpotIt_Final_Evaluation.ipynb` rather than the experimental `Project.ipynb`.
+Use `SpotIt_Final_Evaluation.ipynb` from the submission folder and keep that folder as the notebook's working directory.
 
-1. Install Python/Jupyter and the dependencies (`pip install google-genai python-dotenv`).
-2. Create a local `.env` file containing `GEMINI_API_KEY=YOUR_KEY`. Never commit the key or include it in the report or submission archive.
-3. Obtain the official evaluation archive from Kaggle. Extract it and set `image_dir` to the directory containing the evaluation photographs.
-4. Run the notebook cells in order. The default configuration is:
+1. Use Python 3.12 and run `python -m pip install -r requirements.txt` from the submission folder. Launch Jupyter with `python -m notebook` and open the final notebook with the Python environment where you installed the dependencies. The notebook also includes a `%pip` setup cell for the API dependencies.
+2. Copy `.env.example` to `.env` in the submission folder and fill in `GEMINI_API_KEY` with the separately supplied key. Keep `.env` out of version control and submission archives.
+3. Extract the separately supplied official evaluation images so the 206 photographs are directly inside `eval_data/images`, or set `image_dir` to their actual directory. The notebook scans that directory without recursing.
+4. Run the cells in order. The setup cell uses these defaults.
 
 ```python
 gemini_model = "gemini-3.5-flash-lite"
@@ -59,8 +59,8 @@ image_dir = Path("eval_data/images")
 output_csv = Path("gemini_final_predictions.csv")
 ```
 
-5. If an API error or invalid response interrupts processing, rerun the batch cell after resolving the issue. Completed predictions are saved and skipped on subsequent runs. Use a fresh CSV for a different dataset.
-6. Run the validation cell and submit the complete CSV to Kaggle. Rename the CSV as required by the Gradescope handout.
+5. To reproduce inference from scratch, set `output_csv` in the setup cell to a new path such as `Path("gemini_reproduced_predictions.csv")` before running the batch. With the packaged CSV at the default path, the batch loads and skips all 206 existing predictions. If an API error or invalid response interrupts a fresh run, resolve the issue and rerun the batch cell with the same output path to resume. Use a fresh CSV for a different dataset.
+6. Run the final validation cell and check that it reports 206 completed predictions and zero missing. Kaggle has already scored the packaged CSV. Follow the Gradescope handout for the required filename.
 
 The notebook processes JPG, JPEG, PNG, and WEBP files directly within the configured directory. It waits six seconds between successful requests and flushes each CSV row immediately. It checks the header, duplicate IDs, unexpected IDs, invalid classes, and missing predictions. The elapsed-time measurement is for the current batch invocation only; sum invocation times if reporting total runtime.
 
@@ -80,12 +80,13 @@ Accuracy = number of exactly correct class predictions / total evaluation images
 
 | Metric | Result |
 |---|---|
-| Evaluation image count | Pending |
-| Completed predictions | Pending |
-| Kaggle accuracy | Pending |
-| Total inference runtime | Pending |
+| Evaluation images | 206 |
+| Completed predictions | 206 |
+| Correct predictions | 181 |
+| Incorrect predictions | 25 |
+| Official Kaggle public accuracy | 87.864% |
 
-Fill in actual results after the run. Completeness and valid class output do not establish correctness. Official evaluation images must be used only for inference, not design, training, or tuning.
+Kaggle scored the submitted predictions using exact class matches. Official evaluation images were used only for inference.
 
 ## Strengths and limitations
 
@@ -101,7 +102,7 @@ Fill in actual results after the run. Completeness and valid class output do not
 
 The report is at most four pages and worth 50 points. Explain each implemented approach sufficiently for a TA to reproduce it, use appropriate course terminology, cite external ideas and models, discuss successes and shortcomings, and include useful figures and tables. Compare methods using actual results, not unverified predictions. Include the required link to the code archive with training data and model weights if used. For this hosted Gemini approach there are no custom weights or training data. Keep credentials out of the archive.
 
-The pipeline diagram and development statistics above can be adapted into the report. Add the final Kaggle score and the other team members' methods/results before finalizing.
+The pipeline diagram, development coverage statistics, and official Kaggle result above can be adapted into the report. Include the other team members' methods and results before finalizing.
 
 ## References
 
